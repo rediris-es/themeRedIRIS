@@ -76,7 +76,10 @@
 .radioOrg input[type="radio"]:checked {
   border-color: #c53e50; /* Bordes verdes cuando están seleccionados */
 }
-
+.back-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+}
 @media (max-width: 768px) {
   .radio-container {
       gap: 10px; /* Espacio más pequeño en pantallas medianas */

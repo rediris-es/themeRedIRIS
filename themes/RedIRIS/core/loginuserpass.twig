@@ -113,6 +113,15 @@
                     <button class="btn btn-lg main-button" type="submit">{% trans %}Login{% endtrans %}</button>
                   </div>
                 </div>
+                {% if backUrl %}
+                  <div class="col-12">
+                    <div class="d-grid my-3">
+                      <a href="{{ backUrl }}" class="back-link">
+                          {{ 'Back to login options' | trans }}
+                      </a>
+                    </div>
+                  </div>
+                {% endif %}
                 <div class="text-center mb-3 p-4">
                   <img src="{{ asset('images/logo/logo-feds.svg', 'themeRedIRIS') }}" alt="Federation Logo" class="img-fluid img-card w-100">
                 </div>
