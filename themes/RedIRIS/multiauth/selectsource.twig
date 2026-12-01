@@ -2,10 +2,45 @@
 {% extends "baseSSO.twig" %}
 
 {% block content %}
+    <div id="imageContainer" class="col-md-6 col-xl-8 image-container"></div>
+    
     <h2>{{ 'Select an authentication source'|trans }}</h2>
     <p>{{ 'The selected authentication source will be used to authenticate you and to create a valid session.'|trans }}</p>
+  <div class="container-fluid p-0">
+    <div class="row align-items-center min-vh-100 m-0 justify-content-end">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-5 px-0 login-card-wrapper">
+        <div class="card border border-light-subtle rounded-3 shadow-sm opacity-card-body">
+          <div class="card-body">
 
-    <form>
+            <div class="text-justify p-b-20">
+              <span class="txt2">
+                {%- if not isProduction %}
+                  <div class="message-box warning">
+                    {% trans %}You are now accessing a pre-production system. This authentication setup is for testing and pre-production verification only. If someone sent you a link that pointed you here, and you are not <i>a tester</i> you probably got the wrong link, and should <b>not be here</b>.{% endtrans %}
+                  </div>
+                {% endif -%}
+                {% if errorcode -%}
+                  <div class="pure-g">
+                    <div class="pure-u-1">
+                      <div class="message-box error">
+                        {% set errtitles = errorcodes['title'] %}
+                        {% set errtitle = errtitles[errorcode] %}
+                        <h3>{{ errtitle|trans(errorparams) }}</h3>
+                        {% set errdescs = errorcodes['descr'] %}
+                        {% set errdesc = errdescs[errorcode] %}
+                        <p>{{ errdesc|trans(errorparams) }}</p>
+                      </div>
+                    </div>
+                  </div>
+                {%- endif %}
+              </span>
+            </div>
+            
+            <div class="text-center pb-5 pt-4">
+              <img src="{{ asset('images/logo/'~ logo, 'themeRedIRIS') }}" alt="SSO Logo" class="img-fluid img-card w-100">
+            </div>
+
+<form>
         <input type="hidden" name="AuthState" value="{{ authstate }}">
         <ul>
         {% for key, source in sources %}
@@ -25,4 +60,54 @@
         {% endfor %}
         </ul>
     </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+      .image-container {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 0;
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+
+      .card {
+        background: transparent !important; /* Quita fondo opaco del card */
+        border: none !important;            /* Quita el borde de bootstrap card */
+        box-shadow: none !important;        /* Quita sombra de bootstrap card */
+      }
+
+      .card-body {
+        background: rgba(255,255,255,0.92); /* Fondo translúcido */
+        border-radius: 1rem;
+        border: 1px solid #e0e4ec;          /* Borde claro y limpio */
+        box-shadow: 0 4px 20px 0 #22306626; /* Sombra suave */
+        padding: 2rem 1.5rem;
+      }
+
+      .login-card-wrapper {
+        max-width: 500px;
+        margin-right: 3vw;
+      }
+      @media (max-width: 991.98px) {
+        .login-card-wrapper {
+          margin: 0 auto !important;
+          max-width: 100% !important;
+        }
+        .row.justify-content-end {
+          justify-content: center !important;
+        }
+      }
+      body {
+        overflow-x: hidden;
+      }
+  </style>
+    
 {% endblock %}
