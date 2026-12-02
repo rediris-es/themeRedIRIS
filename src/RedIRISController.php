@@ -46,9 +46,9 @@ class RedIRISController implements TemplateControllerInterface
         }
 
         // Se comenta esta linea pero se puede usar para depurar
-        syslog(LOG_LOCAL1|LOG_INFO, "**RedIRIS theme**");
+        Logger::debug("**RedIRIS theme**");
         // Quiero depurar los datos que se pasan a la plantilla
-        syslog(LOG_LOCAL1|LOG_INFO, "**RedIRIS theme data**: " . print_r($data, true));
+        Logger::debug("**RedIRIS theme data**: " . print_r($data, true));
     }
 
    
