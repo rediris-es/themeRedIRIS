@@ -113,6 +113,12 @@
                     <button class="btn btn-lg main-button" type="submit">{% trans %}Login{% endtrans %}</button>
                   </div>
                 </div>
+                {% if isMultiAuth|default(false) %}
+      {# Aquí sabes con 100% de certeza que vienes de multiauth #}
+      <div style="margin-top: 1rem;">
+          <a href="...">&laquo; Volver a seleccionar método de acceso</a>
+    </div>
+{% endif %}
                 <div class="text-center mb-3 p-4">
                   <img src="{{ asset('images/logo/logo-feds.svg', 'themeRedIRIS') }}" alt="Federation Logo" class="img-fluid img-card w-100">
                 </div>
